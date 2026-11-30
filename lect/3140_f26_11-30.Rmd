@@ -65,7 +65,9 @@ Today we'll ....
 
 .pull-right[
 ```{r}
-iris %>% group_by(Species) %>% summarise_all(.funs = mean)
+iris %>% 
+  group_by(Species) %>% 
+  summarise_all(.funs = mean)
 ``` 
 ]
   
@@ -86,7 +88,9 @@ How do we determine what fixed and random effects are?
 
 
 ```{r}
-iris %>% group_by(Species) %>% summarise_all(.funs = mean)
+iris %>% 
+  group_by(Species) %>% 
+  summarise_all(.funs = mean)
 ``` 
 
 ---
@@ -126,9 +130,9 @@ Anova(fit_ri)
 .pull-left[
 Random intercepts (`(1|Species)`)
 
-  - All species respond to `Petal.Length` similarly
+  - All species respond to `Petal.Length` similarly (i.e., same slope)
   - BUT each species has its own baseline sepal length
-  - Random intercepts = vertical shifts
+  - Random intercepts = vertical shifts (i.e., shifts in mean)
 
 
 ```{r}
@@ -137,7 +141,8 @@ fit_ri <- lmer(Sepal.Length~Petal.Length+(1|Species),iris)
 library(sjPlot)
 
 p<- plot_model(fit_ri, type = "re", show.values = TRUE) +
-ggtitle("Random Intercepts: Baseline Differences Among Species")
+ggtitle("Random Intercepts: \n
+        Baseline Differences Among Species")
 
 ```
 ]
@@ -154,9 +159,9 @@ print(p)
 .pull-left[
 Random intercepts (`(1|Species)`)
 
-  - All species respond to Petal.Length similarly
+   - All species respond to `Petal.Length` similarly (i.e., same slope)
   - BUT each species has its own baseline sepal length
-  - Random intercepts = vertical shifts
+  - Random intercepts = vertical shifts (i.e., shifts in mean)
 
 ```{r}
 p <- iris %>% 
@@ -205,7 +210,8 @@ fit_ri <- lmer(Sepal.Length~Petal.Length+(Petal.Length|Species),
 p<- plot_model(fit_rs, 
                type = "re", 
                show.values = TRUE) +
-ggtitle("Random Slopes: Petal-Length Effect Varies Among Species")
+ggtitle("Random Slopes: \n
+        Petal-Length Effect Varies Among Species")
 ```
 ]
 
