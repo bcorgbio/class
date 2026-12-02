@@ -187,7 +187,7 @@ install.packages('rnoaa', repos = 'https://ropensci.r-universe.dev')
 
 Before we start using the `rnoaa` funcitons, let's think about what weather parameters and at which locations and time frames we'll compile data from. We're studying TGMs so we probably want to look at weather along the migration route. That is, weather in Massachusetts may not be the best predictor of migration timing because migrants arriving there have to fly through local weather conditions along the way. 
 
-Because nocturnal long-distance migrators fly about 200 km$^{-d}$ [@hall2008far], we can estimate that a bird that was 1000 km away from Massachusetts 5 days before arrival and 2000 km away 10 days before arrive. With this in mind, we can establish an assumed migration path from the Gulf of Mexico and sample weather from locations that are close to these distances from Massachusetts. If one draws a line from Mobile, AL on the Gulf Coast (about 2000 km from MA) to Boston, MA, Charlotte, NC sits along that line and half way along an assumed flight path (1000 km from MA). Thus, these locations represent logical sampling locations for our weather data. 
+Because nocturnal long-distance migrators fly about 200 km$^{-d}$ [@hall2008far], we can estimate that a bird that was 1000 km away from Massachusetts 7 days before arrival and 2000 km away 14 days before arrive. With this in mind, we can establish an assumed migration path from the Gulf of Mexico and sample weather from locations that are close to these distances from Massachusetts. If one draws a line from Mobile, AL on the Gulf Coast (about 2000 km from MA) to Boston, MA, Charlotte, NC sits along that line and half way along an assumed flight path (1000 km from MA). Thus, these locations represent logical sampling locations for our weather data. 
 
 NOAA's NCDC identifies weather stations by unique ID codes. The following vector, `sts`, represents the codes for stations in Mobile, Charlotte, and Boston that have relatively complete data sets for wind and temperature over our time frame (>1990 or so). 
 
@@ -242,7 +242,8 @@ Next, we join transformed lat/lon data from this table using `usmap_tranform()` 
 Now let's plot these locations on a map of the eastern US. We'll use `usmap`'s `plot_usmap()` function for this as it plays nice with `ggplot`. `plot_usmap()` allows one to include regions of the US. For our purposes, we need the northeast, south, and east north central regions, so we pass `c(.northeast_region,.south_region,.east_north_central)` to the `include` parameter. On top of this map, we add points using our transform lat/long data in the `station` tibble. Let's make the points big and color them by name (i.e., state). Then, let's add a label using the same color scheme and nudge the position of the label closer to the points. Lastly, we removed the legend because, duh, the points are labeled
 
 ```{r,fig.cap="Fig. 2. Weather sampling locations for this project."}
-plot_usmap() +
+plot_usmap(include = c(.northeast_region,.south_region,.east_north_central)
+           ) +
   geom_sf(
     data = station,
     aes(geometry = geometry, colour = name),

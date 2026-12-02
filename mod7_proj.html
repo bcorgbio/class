@@ -768,8 +768,8 @@ way.</p>
 <p>Because nocturnal long-distance migrators fly about 200 km<span
 class="math inline">\(^{-d}\)</span> <span
 class="citation">(Hall-Karlsson and Fransson 2008)</span>, we can
-estimate that a bird that was 1000 km away from Massachusetts 5 days
-before arrival and 2000 km away 10 days before arrive. With this in
+estimate that a bird that was 1000 km away from Massachusetts 7 days
+before arrival and 2000 km away 14 days before arrive. With this in
 mind, we can establish an assumed migration path from the Gulf of Mexico
 and sample weather from locations that are close to these distances from
 Massachusetts. If one draws a line from Mobile, AL on the Gulf Coast
@@ -879,7 +879,8 @@ Let’s make the points big and color them by name (i.e., state). Then,
 let’s add a label using the same color scheme and nudge the position of
 the label closer to the points. Lastly, we removed the legend because,
 duh, the points are labeled</p>
-<pre class="r"><code>plot_usmap() +
+<pre class="r"><code>plot_usmap(include = c(.northeast_region,.south_region,.east_north_central)
+           ) +
   geom_sf(
     data = station,
     aes(geometry = geometry, colour = name),
