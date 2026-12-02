@@ -1,59 +1,60 @@
-Chimney Swift
-Ruby-throated Hummingbird
-Belted Kingfisher
-Yellow-bellied Sapsucker
-Black-billed Cuckoo
-Yellow-billed Cuckoo
-Common Nighthawk
-Whip-poor-will
-Olive-sided Flycatcher
-Eastern Wood-Pewee
-Eastern Phoebe
-Great Crested Flycatcher
-Eastern Kingbird
-White-eyed Vireo
-Blue-headed Vireo
-Yellow-throated Vireo
-Warbling Vireo
-Philadelphia Vireo
-Red-eyed Vireo
-Purple Martin
-Barn Swallow
-Cliff Swallow
-Marsh Wren
-Veery
-Gray-cheeked Thrush
-Swainson's Thrush
-Hermit Thrush
-Wood Thrush
-Blue-winged Warbler
-Golden-winged Warbler
-Tennessee Warbler
-Nashville Warbler
-Northern Parula
-Yellow Warbler
-Chestnut-sided Warbler*
-Magnolia Warbler
-Cape May Warbler
-Black-throated Blue Warbler
-Yellow-rumped Warbler
-Black-throated Green Warbler
-Blackburnian Warbler
-Yellow-throated Warbler
-Prairie Warbler
-Palm Warbler
-Bay-breasted Warbler
-Blackpoll Warbler
-Cerulean Warbler
-Black-and-white Warbler
-American Redstart
-Ovenbird
-Northern Waterthrush
-Louisiana Waterthrush
-Common Yellowthroat
-Hooded Warbler
-Scarlet Tanager
-Rose-breasted Grosbeak
-Bobolink
-Orchard Oriole
-Baltimore Oriole
+sp,common_name,authorship,id
+Chaetura pelagica,Chimney Swift,"(Linnaeus, 1758)",TF38
+Archilochus colubris,Ruby-throated Hummingbird,"(Linnaeus, 1758)",G96Z
+Megaceryle alcyon,Belted Kingfisher,"(Linnaeus, 1758)",3YR2W
+Sphyrapicus varius,Yellow-bellied Sapsucker,"(Linnaeus, 1766)",4Z2P2
+Coccyzus erythropthalmus,Black-billed Cuckoo,"(A. Wilson, 1811)",5ZHNV
+Coccyzus americanus,Yellow-billed Cuckoo,"(Linnaeus, 1758)",5ZHNS
+Chordeiles minor,Common Nighthawk,"(J. R. Forster, 1771)",5YB2W
+Antrostomus vociferus,Whip-poor-will,"(A. Wilson, 1812)",F4NC
+Contopus cooperi,Olive-sided Flycatcher,"(Nuttall, 1831)",XVRZ
+Contopus virens,Eastern Wood-Pewee,"(Linnaeus, 1766)",XVSB
+Sayornis phoebe,Eastern Phoebe,"(Latham, 1790)",79SRD
+Myiarchus crinitus,Great Crested Flycatcher,"(Linnaeus, 1758)",452NL
+Tyrannus tyrannus,Eastern Kingbird,"(Linnaeus, 1758)",59Z2R
+Vireo griseus,White-eyed Vireo,"(Boddaert, 1783)",5BJKR
+Vireo solitarius,Blue-headed Vireo,"(A. Wilson, 1810)",5BJL9
+Vireo flavifrons,Yellow-throated Vireo,"Vieillot, 1808",5BJKM
+Vireo gilvus,Warbling Vireo,"(Vieillot, 1808)",5BJKP
+Vireo philadelphicus,Philadelphia Vireo,"(Cassin, 1851)",5BJL7
+Vireo olivaceus,Red-eyed Vireo,"(Linnaeus, 1766)",5BJL4
+Progne subis,Purple Martin,"(Linnaeus, 1758)",4MR33
+Hirundo rustica,Barn Swallow,"Linnaeus, 1758",3M4S7
+Petrochelidon pyrrhonota,Cliff Swallow,"(Vieillot, 1817)",4FDYV
+Cistothorus palustris,Marsh Wren,"(A. Wilson, 1810)",VLG7
+Catharus fuscescens,Veery,"(Stephens, 1817)",5XFQZ
+Catharus minimus,Gray-cheeked Thrush,"(Lafresnaye, 1848)",5XFSC
+Catharus ustulatus,Swainson's Thrush,"(Nuttall, 1840)",69FSC
+Catharus guttatus,Hermit Thrush,"(Pallas, 1811)",69FQZ
+Hylocichla mustelina,Wood Thrush,"(J. F. Gmelin, 1789)",3NFZ4
+Vermivora cyanoptera,Blue-winged Warbler,"Olson & Reveal, 2009",5B478
+Vermivora chrysoptera,Golden-winged Warbler,"(Linnaeus, 1766)",5B476
+Leiothlypis peregrina,Tennessee Warbler,"(A. Wilson, 1811)",3T2QB
+Leiothlypis ruficapilla,Nashville Warbler,"(A. Wilson, 1811)",3T2QC
+Setophaga americana,Northern Parula,"(Linnaeus, 1758)",4X3BD
+Setophaga aestiva,Yellow Warbler,"(J. F. Gmelin, 1789)",4X3BC
+Setophaga pensylvanica,Chestnut-sided Warbler*,"(Linnaeus, 1766)",4X3C2
+Setophaga magnolia,Magnolia Warbler,"(A. Wilson, 1811)",4X3BW
+Setophaga tigrina,Cape May Warbler,"(J. F. Gmelin, 1789)",6YM7D
+Setophaga caerulescens,Black-throated Blue Warbler,"(J. F. Gmelin, 1789)",4X3BG
+Setophaga coronata,Yellow-rumped Warbler,"(Linnaeus, 1766)",4X3BM
+Setophaga virens,Black-throated Green Warbler,"(J. F. Gmelin, 1789)",4X3CG
+Setophaga fusca,Blackburnian Warbler,"(P. L. S. Müller, 1776)",4X3BS
+Setophaga dominica,Yellow-throated Warbler,"(Linnaeus, 1766)",4X3BQ
+Setophaga discolor,Prairie Warbler,"(Vieillot, 1809)",4X3BP
+Setophaga palmarum,Palm Warbler,"(J. F. Gmelin, 1789)",4X3BZ
+Setophaga castanea,Bay-breasted Warbler,"(A. Wilson, 1810)",4X3BH
+Setophaga striata,Blackpoll Warbler,"(J. R. Forster, 1772)",4X3CC
+Setophaga cerulea,Cerulean Warbler,"(A. Wilson, 1810)",4X3BJ
+Mniotilta varia,Black-and-white Warbler,"(Linnaeus, 1766)",43SRL
+Setophaga ruticilla,American Redstart,"(Linnaeus, 1758)",4X3CB
+Seiurus aurocapilla,Ovenbird,"(Linnaeus, 1766)",4WB6G
+Parkesia noveboracensis,Northern Waterthrush,"(J. F. Gmelin, 1789)",4DN3V
+Parkesia motacilla,Louisiana Waterthrush,"(Vieillot, 1809)",763KT
+Geothlypis trichas,Common Yellowthroat,"(Linnaeus, 1766)",3FT5J
+Setophaga citrina,Hooded Warbler,"(Boddaert, 1783)",4X3BL
+Piranga olivacea,Scarlet Tanager,"(J. F. Gmelin, 1789)",4J7PG
+Pheucticus ludovicianus,Rose-breasted Grosbeak,"(Linnaeus, 1766)",4G3K3
+Dolichonyx oryzivorus,Bobolink,"(Linnaeus, 1758)",375NS
+Icterus spurius,Orchard Oriole,"(Linnaeus, 1766)",6N5X4
+Icterus galbula,Baltimore Oriole,"(Linnaeus, 1758)",6N5WV
