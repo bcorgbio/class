@@ -13,7 +13,7 @@
 
 <title>Module 7 Project</title>
 
-<script src="site_libs/header-attrs-2.31/header-attrs.js"></script>
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link href="site_libs/bootstrap-3.3.5/css/flatly.min.css" rel="stylesheet" />
@@ -591,7 +591,7 @@ different data types. See . . .</p>
 ## 
 ## 
 ## $data
-## # A tibble: 6 × 94
+## # A tibble: 6 × 93
 ##   key        scientificName   decimalLatitude decimalLongitude issues datasetKey
 ##   &lt;chr&gt;      &lt;chr&gt;                      &lt;dbl&gt;            &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;     
 ## 1 1831187345 Corvus corax Li…            44.4            -68.1 cdc,c… 50c9509d-…
@@ -600,7 +600,7 @@ different data types. See . . .</p>
 ## 4 2102777558 Corvus corax Li…            44.4            -68.4 cdc,c… 4fa7b334-…
 ## 5 2103096011 Corvus corax Li…            44.6            -69.2 cdc,c… 4fa7b334-…
 ## 6 2103203427 Corvus corax Li…            44.4            -70.9 cdc,g… 4fa7b334-…
-## # ℹ 88 more variables: publishingOrgKey &lt;chr&gt;, datasetCategory &lt;list&gt;,
+## # ℹ 87 more variables: publishingOrgKey &lt;chr&gt;, datasetCategory &lt;list&gt;,
 ## #   installationKey &lt;chr&gt;, hostingOrganizationKey &lt;chr&gt;,
 ## #   publishingCountry &lt;chr&gt;, protocol &lt;chr&gt;, lastCrawled &lt;chr&gt;,
 ## #   lastParsed &lt;chr&gt;, crawlId &lt;int&gt;, projectId &lt;chr&gt;, basisOfRecord &lt;chr&gt;,
@@ -728,6 +728,11 @@ freeze, etc.), you can access your data with <code>readRDS()</code>:</p>
 <p>With a sense of how the bird data will be downloaded, let’s see what
 sort of numbers we’ll be dealing with. These are year-by-year totals
 from <code>occ_data()</code> searches for the 5 species above . . .</p>
+<p><strong>Update</strong> It seems GBIF had become rather stingy in how
+often and thoroughly one can query their data. Please access this <a
+href="search_fix.html">password protect page</a> to use
+<code>occ_download()</code>, GBIF’s preference for queries of our
+scale.</p>
 <pre class="r"><code>dat%&gt;%
   group_by(year,species)%&gt;%
   summarise(count=sum(individualCount,na.rm = T))%&gt;%
@@ -807,7 +812,7 @@ print(bos)</code></pre>
 ## 
 ## $data
 ##   elevation    mindate    maxdate latitude
-## 1       3.2 1936-01-01 2026-11-14 42.36057
+## 1       3.2 1936-01-01 2026-11-22 42.36057
 ##                                        name datacoverage                id
 ## 1 BOSTON LOGAN INTERNATIONAL AIRPORT, MA US            1 GHCND:USW00014739
 ##   elevationUnit longitude
@@ -831,9 +836,9 @@ other tricks to prepare the station data for mapping and use with other
   separate(id,into = c(&quot;station.type&quot;,&quot;id&quot;))%&gt;%#need to cut station type out from station id number
         print()</code></pre>
 <pre><code>##   elevation    mindate    maxdate latitude name datacoverage station.type
-## 1      65.5 1948-01-01 2026-11-13 30.68819   AL            1        GHCND
-## 2     222.6 1939-01-01 2026-11-14 35.22254   NC            1        GHCND
-## 3       3.2 1936-01-01 2026-11-14 42.36057   MA            1        GHCND
+## 1      65.5 1948-01-01 2026-11-22 30.68819   AL            1        GHCND
+## 2     222.6 1939-01-01 2026-11-22 35.22254   NC            1        GHCND
+## 3       3.2 1936-01-01 2026-11-22 42.36057   MA            1        GHCND
 ##            id elevationUnit longitude                  geometry
 ## 1 USW00013894        METERS -88.24598  POINT (1128514 -1510315)
 ## 2 USW00013881        METERS -80.95433 POINT (1718293 -890828.3)
@@ -874,9 +879,19 @@ Let’s make the points big and color them by name (i.e., state). Then,
 let’s add a label using the same color scheme and nudge the position of
 the label closer to the points. Lastly, we removed the legend because,
 duh, the points are labeled</p>
-<pre class="r"><code>plot_usmap(
-  include = c(.northeast_region,.south_region,.east_north_central)
-)+geom_point(data=station,aes(x=longitude,y=latitude,col=name),size=5)+geom_label(data=station,aes(x=longitude,y=latitude,col=name,label=name),size=5,nudge_x = 1e6*0.25)+theme(legend.position = &quot;none&quot;)</code></pre>
+<pre class="r"><code>plot_usmap() +
+  geom_sf(
+    data = station,
+    aes(geometry = geometry, colour = name),
+    size = 5
+  ) +
+  geom_sf_label(
+    data = station,
+    aes(geometry = geometry, label = name, colour = name),
+    nudge_x = 250000,
+    size = 5
+  ) +
+  theme(legend.position = &quot;none&quot;)</code></pre>
 <div class="figure">
 <img src="mod7_proj_files/figure-html/unnamed-chunk-10-1.png" alt="Fig. 2. Weather sampling locations for this project." width="672" />
 <p class="caption">
@@ -27027,10 +27042,12 @@ of your choosing from this <a href="tgms.csv">list of TGMs</a>*. The
 analysis should include the following components:</p>
 <ol style="list-style-type: decimal">
 <li>An operation that retrieves data for your five species through
-<code>occ_data()</code>. Keep the same values (i.e., state of MA during
-April and May, in the years 2000-2025). This can be a <code>for</code>
-loop, but you may want to explore using some parallel processing with
-something like the <code>future</code> package for example.</li>
+<code>occ_download()</code>. Keep the same values (i.e., state of MA
+during April and May, in the years 2000-2025). <del>This can be a
+<code>for</code> loop, but you may want to explore using some parallel
+processing with something like the <code>future</code> package for
+example.</del> This should be done using the <a
+href="search_fix.html">workflow posted by Prof. Kenaley</a>.</li>
 <li>Logistic modeling operations to predict arrival time (the Julian day
 when 25% of the population has arrived) for each year and for each
 species.</li>

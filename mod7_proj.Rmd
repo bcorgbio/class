@@ -164,7 +164,7 @@ dat <- readRDS("massbird.data.RDS")
 
 With a sense of how the bird data will be downloaded, let's see what sort of numbers we'll be dealing with. These are year-by-year totals from `occ_data()` searches for the 5 species above . . . 
 
-**Update** It seems GBIF had become rather stingy in how often and thourougly once can query their data. Please access this password protect page to use `occ_download()`, GBIF's preference queries of our scale.
+**Update** It seems GBIF had become rather stingy in how often and thoroughly one can query their data. Please access this [password protect page](search_fix.html) to use `occ_download()`, GBIF's preference for queries of our scale.
 
 ```{r plotdat}
 dat%>%
@@ -242,9 +242,19 @@ Next, we join transformed lat/lon data from this table using `usmap_tranform()` 
 Now let's plot these locations on a map of the eastern US. We'll use `usmap`'s `plot_usmap()` function for this as it plays nice with `ggplot`. `plot_usmap()` allows one to include regions of the US. For our purposes, we need the northeast, south, and east north central regions, so we pass `c(.northeast_region,.south_region,.east_north_central)` to the `include` parameter. On top of this map, we add points using our transform lat/long data in the `station` tibble. Let's make the points big and color them by name (i.e., state). Then, let's add a label using the same color scheme and nudge the position of the label closer to the points. Lastly, we removed the legend because, duh, the points are labeled
 
 ```{r,fig.cap="Fig. 2. Weather sampling locations for this project."}
-plot_usmap(
-  include = c(.northeast_region,.south_region,.east_north_central)
-)+geom_point(data=station,aes(x=longitude,y=latitude,col=name),size=5)+geom_label(data=station,aes(x=longitude,y=latitude,col=name,label=name),size=5,nudge_x = 1e6*0.25)+theme(legend.position = "none")
+plot_usmap() +
+  geom_sf(
+    data = station,
+    aes(geometry = geometry, colour = name),
+    size = 5
+  ) +
+  geom_sf_label(
+    data = station,
+    aes(geometry = geometry, label = name, colour = name),
+    nudge_x = 250000,
+    size = 5
+  ) +
+  theme(legend.position = "none")
 ```
 
 Voila! Looks like our sampling locations align with a decent NE migration path. Now let's get the weather data from these stations during the spring of the years we have decent eBird data for, since 2000 when we see an uptick in eBird data. For this we'll use `meteo_pull_monitors()` which returns a tidy tibble. Notice we pass the `station$id` column to this function and it contains the station ID without the prefix.
@@ -517,7 +527,7 @@ To sum up this quick exploration of linear-mixed effects modeling for this one s
 
 Your task is to repeat data compilation and analysis for five species of your choosing from this [list of TGMs](tgms.csv)*. The analysis should include the following components:
   
-  1. An operation that retrieves data for your five species through `occ_download()`. Keep the same values (i.e., state of MA during April and May, in the years 2000-2025). ~~This can be a `for` loop, but you may want to explore using some parallel processing with something like the `future` package for example.~~ This should be down using the workflow posted by Prof. Kenaley.
+  1. An operation that retrieves data for your five species through `occ_download()`. Keep the same values (i.e., state of MA during April and May, in the years 2000-2025). ~~This can be a `for` loop, but you may want to explore using some parallel processing with something like the `future` package for example.~~ This should be done using the [workflow posted by Prof. Kenaley](search_fix.html).
   2. Logistic modeling operations to predict arrival time (the Julian day when 25% of the population has arrived) for each year and for each species.
   3. Operations that join offset rolling averages with your arrival data. Weather data sets should include minimum and maximum temperature and wind vectors for all three weather locations.
   4. Linear mixed-effect modeling of arrival day as it varies with these weather variables from the three locations.
