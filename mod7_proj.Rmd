@@ -164,6 +164,8 @@ dat <- readRDS("massbird.data.RDS")
 
 With a sense of how the bird data will be downloaded, let's see what sort of numbers we'll be dealing with. These are year-by-year totals from `occ_data()` searches for the 5 species above . . . 
 
+**Update** It seems GBIF had become rather stingy in how often and thourougly once can query their data. Please access this password protect page to use `occ_download()`, GBIF's preference queries of our scale.
+
 ```{r plotdat}
 dat%>%
   group_by(year,species)%>%
@@ -515,7 +517,7 @@ To sum up this quick exploration of linear-mixed effects modeling for this one s
 
 Your task is to repeat data compilation and analysis for five species of your choosing from this [list of TGMs](tgms.csv)*. The analysis should include the following components:
   
-  1. An operation that retrieves data for your five species through `occ_data()`. Keep the same values (i.e., state of MA during April and May, in the years 2000-2025). This can be a `for` loop, but you may want to explore using some parallel processing with something like the `future` package for example.
+  1. An operation that retrieves data for your five species through `occ_download()`. Keep the same values (i.e., state of MA during April and May, in the years 2000-2025). ~~This can be a `for` loop, but you may want to explore using some parallel processing with something like the `future` package for example.~~ This should be down using the workflow posted by Prof. Kenaley.
   2. Logistic modeling operations to predict arrival time (the Julian day when 25% of the population has arrived) for each year and for each species.
   3. Operations that join offset rolling averages with your arrival data. Weather data sets should include minimum and maximum temperature and wind vectors for all three weather locations.
   4. Linear mixed-effect modeling of arrival day as it varies with these weather variables from the three locations.
